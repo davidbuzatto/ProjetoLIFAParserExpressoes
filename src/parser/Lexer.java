@@ -21,60 +21,53 @@ public class Lexer {
     
     public void proximo() {
         
-        if ( atual != Token.EOF ) {
+        descartarBrancos();
+        
+        if ( fluxo.getChar() != Fluxo.EOF && atual != Token.EOF ) {
             
             String valor = "";
+            char c = fluxo.getChar();
 
-            while ( fluxo.getChar() != Fluxo.EOF ) {
-
-                descartarBrancos();
-                char c = fluxo.getChar();
-
-                switch ( c ) {
-                    case '+':
+            switch ( c ) {
+                case '+':
+                    valor += c;
+                    fluxo.proximo();
+                    break;
+                case '-':
+                    valor += c;
+                    fluxo.proximo();
+                    break;
+                case '*':
+                    valor += c;
+                    fluxo.proximo();
+                    break;
+                case '/':
+                    valor += c;
+                    fluxo.proximo();
+                    break;
+                case '(':
+                    valor += c;
+                    fluxo.proximo();
+                    break;
+                case ')':
+                    valor += c;
+                    fluxo.proximo();
+                    break;
+                default:
+                    while ( c != Fluxo.EOF && c >= '0' && c <= '9' ) {
                         valor += c;
                         fluxo.proximo();
-                        break;
-                    case '-':
-                        valor += c;
-                        fluxo.proximo();
-                        break;
-                    case '*':
-                        valor += c;
-                        fluxo.proximo();
-                        break;
-                    case '/':
-                        valor += c;
-                        fluxo.proximo();
-                        break;
-                    case '(':
-                        valor += c;
-                        fluxo.proximo();
-                        break;
-                    case ')':
-                        valor += c;
-                        fluxo.proximo();
-                        break;
-                    case Fluxo.EOF:
-                        atual = Token.EOF;
-                        return;
-                    default:
-                        while ( c != Fluxo.EOF && c >= '0' && c <= '9' ) {
-                            valor += c;
-                            fluxo.proximo();
-                            c = fluxo.getChar();
-                        }
-                        break;
-                }
-
-                atual = new Token( valor, resolverTipo( valor ) );
-                return;
-
+                        c = fluxo.getChar();
+                    }
+                    break;
             }
 
-            atual = Token.EOF;
+            atual = new Token( valor, resolverTipo( valor ) );
+            return;
             
         }
+        
+        atual = Token.EOF;
         
     }
     
